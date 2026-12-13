@@ -27,6 +27,12 @@ Task regime G=3, P=1.3 (same as v2), 4 seeds, mean ± sd:
 - Effect grows with control gain 1 to 2 and plateaus (2 seeds per gain). At G=1.5 and G=4 no policy, thalamic or abstract, beats uncontrolled on motor WM (2 seeds).
 - Abstract policies score higher on the 128-node model than on the 114-node v2 model (0.68 vs 0.45); the cause was not investigated.
 
+## Updates after v3 (same seed counts unless stated)
+- Thalamic control gain retuned at the rest-fitted point (G=4, P=0.92, sigma=0.15, 128 nodes, 2 seeds x gains 0.5 to 2.0): no rescue. Motor WM stays at 0.02 to 0.24 across all gains vs 0.14 uncontrolled (`results/tasks_thal_restfit_gain.log`). The failure at the rest-fitted regime is not a gain-tuning problem.
+- Basal-ganglia-mediated control (v2 `phys_*` policies, driving only striatum/pallidum plus hippocampal theta) rerun on the 128-node brain at G=3, 2 seeds: phys selective motor WM 0.24 to 0.47 and phys transient 0.25 to 0.44 across seeds and gains 1 to 3, vs 0.20 uncontrolled. On the 114-node v2 brain the same policies had no effect, so nucleus-resolution thalamic anatomy does enable some basal-ganglia-mediated control, but with high seed variance and persistent distractor/uncued leak (`results/tasks_phys_thal.log`).
+- Receptor heterogeneity (hetI/hetE 0.5 to 1.0) at the rest-fit point saturates the network (meanE about 0.5, FC undefined) at all four combinations tested; the receptor maps remain unused (`results/fit_scan_d.log`).
+- No tested variation beats the structural baseline on the FC pattern: slower noise filtering (tau_n=20) raises cortex-only pattern correlation slightly (0.19 vs 0.14 cortex-only) but halves FC strength to 0.20.
+
 ## Rest fit at the edge of the gamma transition
 The v2 working point (P=1.3) is deep in the oscillatory regime, where slow fluctuations are small. Lowering drive to the onset of the quiescent-to-gamma transition (G=4, P=0.92, sigma=0.15; found by a coarse scan, `results/fit_scan_*.json`, `fit_crit.json`) gives, over 8 seeds x 6 simulated sessions of 300 s on the 114-node group model:
 
