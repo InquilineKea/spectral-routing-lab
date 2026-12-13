@@ -177,4 +177,11 @@ if __name__ == "__main__":
         jobs = [dict(net=dict(G=G), seed=s, B=6, T=300.0, keep_fc=True) for G in [1.5, 3.0, 4.0, 5.0] for s in range(8)]
     if w == "subj":        # individual connectomes: does subject i's model fit subject i's own fMRI better than others'?
         jobs = [dict(net=dict(G=3.0), brain=dict(subject=i), seed=0, B=6, T=300.0, keep_fc=True) for i in range(8)]
+    if w == "crit":        # v3: rest at the edge of the quiescent -> gamma transition (drive P just below / at onset)
+        jobs = [dict(net=dict(G=4.0, P=P), seed=0, B=6, T=300.0) for P in [0.86, 0.87, 0.88, 0.89, 0.90]]
+        jobs += [dict(net=dict(G=4.0, P=P, sigma=0.15), seed=0, B=6, T=300.0) for P in [0.88, 0.90, 0.92]]
+    if w == "crit_seeds":
+        jobs = [dict(net=dict(G=4.0, P=0.92, sigma=0.15), seed=s, B=6, T=300.0, keep_fc=True) for s in range(1, 9)]
+    if w == "subj_crit":
+        jobs = [dict(net=dict(G=4.0, P=float(sys.argv[2]), sigma=float(sys.argv[3])), brain=dict(subject=i), seed=0, B=6, T=300.0, others=True) for i in range(8)]
     run(jobs, w)

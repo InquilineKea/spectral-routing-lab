@@ -9,14 +9,14 @@ from .tasks import TL, make_trials, stream_drive, run_trials, ridge_fit, ridge_p
 BASE = dict(P=1.3, wS0=1.0, wS1=4.5, sigma=0.06, tauE=4.5, tauI=4.5, dt=0.5, G=3.0, cffi=0.7)
 POLICIES = ["uncontrolled", "persistent_sync", "persistent_isolation", "persistent_selective", "transient_selective"]
 READ = {"motor": ["SomMot"], "memory": ["Cont", "Default"], "visual": ["Vis"]}
-_b = None
+_b = {}
 
 
-def brain():
-    global _b
-    if _b is None:
-        _b = Brain()
-    return _b
+def brain(**kw):
+    k = tuple(sorted(kw.items()))
+    if k not in _b:
+        _b[k] = Brain(**kw)
+    return _b[k]
 
 
 def ctrl(gain=1.0, use=("f", "th", "Q"), lag=50.0, **kw):
@@ -29,7 +29,7 @@ def dec(X, y, tr, te, lam=10.0):
 
 
 def job(a):
-    b = brain()
+    b = brain(**a.get("brain", {}))
     pol, seed = a["pol"], a["seed"]
     net = Net(b, **dict(BASE, **a.get("net", {}))).calibrate()
     drive = stream_drive(b, a.get("amp", 1.5))
@@ -104,6 +104,12 @@ def main(which):
         jobs += [dict(kind="sweep", pol=p, seed=s, B=256, net=dict(G=G)) for p in ["uncontrolled", "persistent_sync", "persistent_selective", "transient_selective", "phys_selective", "phys_transient"]
                  for G in [1.5, 4.0] for s in range(2)]
         jobs += [dict(kind="pgain", pol=p, seed=s, B=256, ctrl=dict(pgain=g)) for p in ["phys_selective", "phys_transient"] for g in [0.5, 2.0, 4.0] for s in range(2)]
+    if which == "thal":    # v3: thalamus split into 16 nuclei; control = current into individual nuclei
+        TN = dict(thal_nuclei=True); THAL = ["thal_sync", "thal_isolation", "thal_selective", "thal_transient"]
+        jobs += [dict(kind="main", pol=p, seed=s, switch=True, B=384, brain=TN, ctrl=dict(pgain=3.0 if p.startswith("thal") else 1.0)) for p in POLICIES + THAL for s in range(4)]
+        jobs += [dict(kind="pgain", pol=p, seed=s, B=256, brain=TN, ctrl=dict(pgain=g)) for p in ["thal_selective", "thal_transient"] for g in [1.0, 2.0, 5.0] for s in range(2)]
+        jobs += [dict(kind="sweep", pol=p, seed=s, B=256, brain=TN, net=dict(G=G), ctrl=dict(pgain=3.0 if p.startswith("thal") else 1.0))
+                 for p in ["uncontrolled", "persistent_selective", "transient_selective", "thal_selective", "thal_transient"] for G in [1.5, 4.0] for s in range(2)]
     if which == "reset":
         jobs += [dict(kind="reset", pol="transient_reset", seed=s, switch=True, ctrl=dict(reset=r, reset_mot=m)) for r in [50.0, 100.0, 150.0, 200.0] for m in [True, False] for s in range(4)]
     if which in ("lag", "all"):

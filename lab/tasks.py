@@ -82,6 +82,29 @@ def policy(net, name, ctx, tl=TL, t0=0.0, **c):
         if name == "phys_transient":
             return [(t0, KP(cued, ~cued)), (t_d + c["lag"], KP(none, al)), (t_r - c["lag"], KP(al, none))]
         raise ValueError(name)
+    if name.startswith("thal_"):
+        # Physically constrained control at nucleus resolution: the controller only injects current (+ = drive, - = inhibition,
+        # standing in for pallidal / reticular GABAergic input) into individual thalamic nuclei; theta enters at the hippocampi.
+        lab = np.array(b.labels); cued = b.hemi[None, :] == ctx[:, None]
+        nuc = lambda *xs: np.isin(lab, [f"{s_}thal_{x}" for s_ in "LR" for x in xs])[None, :] * np.ones((B, 1), bool)
+        vis_n, ctl_n, mem_n, mot_n = nuc("O"), nuc("PP", "lPF"), nuc("PP", "lPF", "mPF"), nuc("S", "mPM")
+        hip = (b.net == NETS.index("HippAmyg"))[None, :] * np.ones((B, 1), bool)
+        g = c.get("pgain", 1.0)
+
+        def KT(up, down):
+            P = np.zeros((B, N)); P[up] = g; P[down] = -g
+            thA = np.zeros((B, N)); thA[hip] = c.get("pth", 1.0) * g
+            return dict(f=np.ones((B, N)), thA=thA, thP=np.zeros((B, N)), Q=np.zeros((B, N)), P=P)
+        alln = (b.net == NETS.index("Thal"))[None, :] * np.ones((B, 1), bool)
+        if name == "thal_sync":
+            return [(t0, KT(alln, none))]
+        if name == "thal_isolation":
+            return [(t0, KT(none, alln))]
+        if name == "thal_selective":
+            return [(t0, KT((vis_n & cued) | ctl_n | mot_n, vis_n & ~cued))]
+        if name == "thal_transient":
+            return [(t0, KT((vis_n & cued) | ctl_n, (vis_n & ~cued) | mot_n)), (t_d + c["lag"], KT(mem_n, vis_n | mot_n)), (t_r - c["lag"], KT(ctl_n | mot_n, vis_n))]
+        raise ValueError(name)
     if name == "uncontrolled":
         return [(t0, K(none, none, base_theta=False))]
     if name == "persistent_sync":      # everything bound, all the time

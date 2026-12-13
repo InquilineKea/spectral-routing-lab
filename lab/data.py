@@ -59,7 +59,7 @@ def _grad(A, sens, assoc):
 
 
 class Brain:
-    def __init__(self, source="mics", subject=None, velocity=6.0, delay_bin=2.0, density=0.25, subcortex=True, hier="mpc"):
+    def __init__(self, source="mics", subject=None, velocity=6.0, delay_bin=2.0, density=0.25, subcortex=True, hier="mpc", thal_nuclei=False):
         self.source, self.subject = source, subject
         clab = open(f"{D}/strucLabels_ctx_schaefer_100.csv").read().strip().split(",")
         hemi = [0 if l.split("_")[1] == "LH" else 1 for l in clab]
@@ -115,6 +115,15 @@ class Brain:
         S[:, pa] = 0; S[np.ix_(th, pa)] = -1
         S[np.ix_(pa, self.ctx)] = 0                       # no direct cortico-pallidal drive
         self.sign = S
+        self.thal_profile = None
+        if thal_nuclei:                                   # 16 thalamic nuclei (Brainnetome tractography) instead of 2 thalamus nodes
+            from .thalamus import split
+            n0 = self.N
+            self.SC, self.length, self.sign, self.labels, self.hemi, self.net, self.thal_profile = split(self.SC, self.length, self.labels, self.hemi, self.net, S)
+            self.N = len(self.labels); self.ctx = np.arange(self.N) < 100
+            pad = lambda v: np.r_[v, np.zeros(self.N - n0)]
+            self.receptor = {k: pad(v) for k, v in self.receptor.items()}; self.maps = {k: pad(v) for k, v in self.maps.items()}; self.hier = self.maps[hier]
+            self.FC = self.ts = None                      # no fMRI at nucleus resolution in MICs
         self.W = self.SC / self.SC.sum(1).mean()          # mean in-strength = 1
         self.velocity = velocity; self.delay_bin = delay_bin
         self.delay_ms = self.length / velocity

@@ -1,3 +1,51 @@
+# v3: thalamic nuclei and near-critical rest fit
+
+Results below are from single runs of the listed seed counts; nothing here was tuned beyond what is stated.
+
+## Thalamus split into 16 nuclei
+- Source: Brainnetome atlas (Fan et al. 2016) population probabilistic-tractography maps for its 8 thalamic subregions per hemisphere (`BNA_SC_4D`, 40 HCP subjects), sampled inside the Schaefer-100 parcels and the other subcortical nuclei (`lab/thalamus.py`).
+- Each MICs thalamus edge is divided among that hemisphere's 8 nuclei in proportion to these profiles; total thalamic weight per target is preserved. Tract lengths and signs are inherited from the parent thalamus node (approximation). Model has 128 nodes with `Brain(thal_nuclei=True)`.
+- This is an atlas-based split, not per-subject nucleus tractography. Profiles are overlapping (between-nucleus profile correlation 0.25 to 0.95). There is no fMRI at nucleus resolution, so the 128-node model is not fitted to fMRI.
+- New policies `thal_*` inject current only into individual nuclei (occipital nucleus of the cued hemisphere, parietal/prefrontal nuclei, sensory/premotor nuclei) plus theta at hippocampus. Negative current stands in for pallidal/reticular inhibition; it is not routed through the modelled pallidum.
+
+Task regime G=3, P=1.3 (same as v2), 4 seeds, mean ± sd:
+
+| Policy | Motor WM r | Memory WM r | Distractor leak | Uncued motor leak | Generalize ctx (motor) |
+|---|---|---|---|---|---|
+| uncontrolled | 0.20 ± 0.03 | 0.31 | 0.40 | 0.26 | 0.04 |
+| persistent sync | 0.09 ± 0.09 | 0.12 | 0.14 | 0.10 | 0.06 |
+| persistent isolation | 0.03 ± 0.05 | 0.46 | 0.39 | -0.01 | 0.00 |
+| persistent selective | 0.68 ± 0.02 | 0.75 | 0.46 | -0.04 | 0.58 |
+| transient selective | 0.64 ± 0.02 | 0.70 | 0.03 | 0.01 | 0.48 |
+| thal sync | 0.05 ± 0.03 | 0.29 | 0.26 | 0.03 | 0.02 |
+| thal isolation | 0.19 ± 0.08 | 0.36 | 0.27 | 0.31 | -0.01 |
+| thal selective | 0.50 ± 0.06 | 0.57 | 0.48 | 0.42 | 0.19 |
+| thal transient | 0.62 ± 0.06 | 0.55 | 0.47 | 0.38 | 0.14 |
+
+- Nucleus-level drive raises working-memory readout well above uncontrolled; the v2 single-node thalamus did not.
+- It does not gate selectively: uncued-item and distractor leak stay at or above uncontrolled, and generalization across context is weak. The gain is therefore better described as amplification of the visual-to-motor pathway than as routing.
+- Effect grows with control gain 1 to 2 and plateaus (2 seeds per gain). At G=1.5 and G=4 no policy, thalamic or abstract, beats uncontrolled on motor WM (2 seeds).
+- Abstract policies score higher on the 128-node model than on the 114-node v2 model (0.68 vs 0.45); the cause was not investigated.
+
+## Rest fit at the edge of the gamma transition
+The v2 working point (P=1.3) is deep in the oscillatory regime, where slow fluctuations are small. Lowering drive to the onset of the quiescent-to-gamma transition (G=4, P=0.92, sigma=0.15; found by a coarse scan, `results/fit_scan_*.json`, `fit_crit.json`) gives, over 8 seeds x 6 simulated sessions of 300 s on the 114-node group model:
+
+| Measure | v2 best | v3 | empirical |
+|---|---|---|---|
+| FC mean | 0.03 | 0.56 ± 0.05 | 0.50 |
+| FCD std | 0.016 | 0.100 ± 0.007 | 0.112 |
+| FCD KS distance | ~1.0 | 0.10 ± 0.05 | 0 |
+| FC pattern r (all pairs) | 0.26 | 0.29 ± 0.02 (0.30 seed-averaged) | SC baseline 0.32 |
+| FC pattern r (cortex only) | | 0.21 ± 0.03 | |
+
+- FC strength and dynamic FC now match the data. The FC pattern still does not beat the structural connectome alone.
+- The high FC mean comes from network-wide transitions between quiet and active states; whether this resembles the empirical global signal was not tested.
+- The regime is narrow: P=0.86 to 0.90 at sigma=0.06 gives FC mean 0.1 to 0.78 and FCD std 0.03 to 0.22.
+- Subject specificity is still absent: own connectome vs own FC r=0.155, vs other subjects' FC 0.184 (8 subjects; own > other in 1 of 8).
+- Tasks at this rest-fitted point on the 128-node model (2 seeds, `results/tasks_thal_restfit.log`): persistent selective 0.67, transient selective 0.55 (distractor leak 0.12), persistent sync 0.46, uncontrolled 0.14, thal selective 0.17, thal transient 0.05. Thalamic control (gain 3, not retuned) does not work here.
+
+The model is still not validated against human resting dynamics.
+
 # Cognitive Control and Spectral Routing Laboratory — results
 
 # Version 2: individual human connectomes, subcortex, physically constrained control

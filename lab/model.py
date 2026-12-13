@@ -15,6 +15,7 @@ DEFAULT = dict(
     sigma=0.25, tau_n=5.0, f_theta=6.0, dt=0.25,
     hetI=0.0,                 # regional inhibition onto E scaled by PET GABA-A density: wEI_i = wEI (1 + hetI z_i)
     hetE=0.0,                 # regional recurrent excitation scaled by PET NMDA density: wEE_i = wEE (1 + hetE z_i)
+    gThal=1.0,                # gain on thalamus->cortex weights (tractography counts streamlines, not synaptic efficacy)
     gBG=1.0,                  # gain of the GABAergic striatum->pallidum->thalamus projections
     P_pal=1.0, P_str=-0.5,    # pallidum tonically active, striatum quiet at rest (added to P)
 )
@@ -36,6 +37,7 @@ class Net:
         self.dsteps = np.round(brain.dbin * ratio).astype(int)
         self.bins = np.unique(self.dsteps[brain.W > 0])
         Wexc = brain.W * (brain.sign > 0); Winh = brain.W * (brain.sign < 0)
+        Wexc = Wexc * np.where((brain.net == 7)[None, :] & brain.ctx[:, None], self.p["gThal"], 1.0)   # thalamocortical gain
         self.Wk = [np.ascontiguousarray((Wexc * (self.dsteps == k)).T) for k in self.bins]
         self.maxd = int(self.bins.max()) + 1
         self.Winh = np.ascontiguousarray(Winh.T) if Winh.any() else None     # short local BG projections: one common delay
@@ -49,7 +51,7 @@ class Net:
     def Weff(self):
         """Delay-free effective coupling onto E (signed) and its excitatory part (drives feed-forward inhibition)."""
         b, p = self.b, self.p
-        Wp = p["G"] * b.W * (b.sign > 0)
+        Wp = p["G"] * b.W * (b.sign > 0) * np.where((b.net == 7)[None, :] & b.ctx[:, None], p["gThal"], 1.0)
         return Wp - p["G"] * p["gBG"] * b.W * (b.sign < 0), Wp
 
     def calibrate(self, T=2000.0, B=8, seed=123):
