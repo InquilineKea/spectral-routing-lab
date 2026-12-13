@@ -1,6 +1,7 @@
 """Delayed Wilson-Cowan E-I neural-mass network with a slow recurrent (NMDA-like) variable.
 
 Per region i (batched over trials b):
+  (BG: striatum->pallidum and pallidum->thalamus enter as -G gBG W E_j; regional wEE_i, wEI_i from PET NMDA / GABA-A.)
   tau_E/f_i dE/dt = -E + F_E(wEE E + wS_i s0 tanh((S-Sref_i)/s0) - wEI I + G sum_j W_ij E_j(t-d_ij) + P_i + theta_i(t) + stim + noise)
   tau_I/f_i dI/dt = -I + F_I(wIE E - wII I + c_ffi G sum_j W_ij E_j(t-d_ij) + Q_i)
   tau_S     dS/dt = -S + E
@@ -12,6 +13,10 @@ DEFAULT = dict(
     wEE=16.0, wEI=12.0, wIE=15.0, wII=3.0, aE=1.3, thE=4.0, aI=2.0, thI=3.7,
     tauE=6.0, tauI=6.0, tauS=150.0, wS0=0.0, wS1=0.0, s0=0.15, P=0.6, Q=0.0, G=1.0, cffi=0.0,
     sigma=0.25, tau_n=5.0, f_theta=6.0, dt=0.25,
+    hetI=0.0,                 # regional inhibition onto E scaled by PET GABA-A density: wEI_i = wEI (1 + hetI z_i)
+    hetE=0.0,                 # regional recurrent excitation scaled by PET NMDA density: wEE_i = wEE (1 + hetE z_i)
+    gBG=1.0,                  # gain of the GABAergic striatum->pallidum->thalamus projections
+    P_pal=1.0, P_str=-0.5,    # pallidum tonically active, striatum quiet at rest (added to P)
 )
 
 
@@ -30,10 +35,22 @@ class Net:
         ratio = brain.delay_bin / self.p["dt"]
         self.dsteps = np.round(brain.dbin * ratio).astype(int)
         self.bins = np.unique(self.dsteps[brain.W > 0])
-        self.Wk = [np.ascontiguousarray((brain.W * (self.dsteps == k)).T) for k in self.bins]
+        Wexc = brain.W * (brain.sign > 0); Winh = brain.W * (brain.sign < 0)
+        self.Wk = [np.ascontiguousarray((Wexc * (self.dsteps == k)).T) for k in self.bins]
         self.maxd = int(self.bins.max()) + 1
+        self.Winh = np.ascontiguousarray(Winh.T) if Winh.any() else None     # short local BG projections: one common delay
+        self.dinh = int(np.median(self.dsteps[Winh > 0])) if Winh.any() else 1
+        z = brain.receptor
+        self.wEI = self.p["wEI"] * (1 + self.p["hetI"] * z["GABAa"]); self.wEE = self.p["wEE"] * (1 + self.p["hetE"] * z["NMDA"])
+        self.Pv = self.p["P"] + self.p["P_pal"] * (brain.net == 9) + self.p["P_str"] * (brain.net == 8)
         self.wS = self.p["wS0"] + self.p["wS1"] * brain.hier
         self.Sref = np.zeros(brain.N)
+
+    def Weff(self):
+        """Delay-free effective coupling onto E (signed) and its excitatory part (drives feed-forward inhibition)."""
+        b, p = self.b, self.p
+        Wp = p["G"] * b.W * (b.sign > 0)
+        return Wp - p["G"] * p["gBG"] * b.W * (b.sign < 0), Wp
 
     def calibrate(self, T=2000.0, B=8, seed=123):
         """Set the slow-feedback set point Sref to each region's resting mean rate (feedback is zero at rest)."""
@@ -81,8 +98,9 @@ class Net:
             for d, Wk in zip(self.bins, self.Wk):
                 net = net + buf[(t - d) % self.maxd] @ Wk
             net = net * p["G"]
+            inh = (buf[(t - self.dinh) % self.maxd] @ self.Winh) * (p["G"] * p["gBG"]) if self.Winh is not None else 0.0
             xi += -a_n * xi + s_n * rng.standard_normal((B, N))
-            xE = p["wEE"] * E + self.wS * p["s0"] * np.tanh((S - self.Sref) / p["s0"]) - p["wEI"] * I + net + p["P"] + k["P"] + xi
+            xE = self.wEE * E + self.wS * p["s0"] * np.tanh((S - self.Sref) / p["s0"]) - self.wEI * I + net - inh + self.Pv + k["P"] + xi
             if k["thA"].any():
                 xE = xE + k["thA"] * np.cos(w_th * t * dt + k["thP"])
             for a, b_, x in stims:

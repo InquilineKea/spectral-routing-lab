@@ -20,6 +20,7 @@ def brain():
 
 
 def ctrl(gain=1.0, use=("f", "th", "Q"), lag=50.0, **kw):
+    kw.setdefault("pgain", gain)
     return dict(kw, thA=0.25 * gain, detune=max(0.2, 1 - 0.3 * gain), Q=1.0 * gain, lag=lag, use=tuple(use))
 
 
@@ -97,6 +98,12 @@ def main(which):
                  for G in [0.5, 1.5, 3.0, 5.0, 8.0] for g in [0.25, 0.5, 1.0, 1.5, 2.0] for s in range(3)]
         jobs += [dict(kind="sweep", pol="uncontrolled", seed=s, net=dict(G=G), ctrl=dict(gain=0.0))
                  for G in [0.5, 1.5, 3.0, 5.0, 8.0] for s in range(3)]
+    PHYS = ["phys_sync", "phys_isolation", "phys_selective", "phys_transient"]
+    if which == "mics":    # v2: individual-connectome group model with subcortex; abstract knobs vs subcortical-current-only control
+        jobs += [dict(kind="main", pol=p, seed=s, switch=True, B=384) for p in POLICIES + PHYS for s in range(4)]
+        jobs += [dict(kind="sweep", pol=p, seed=s, B=256, net=dict(G=G)) for p in ["uncontrolled", "persistent_sync", "persistent_selective", "transient_selective", "phys_selective", "phys_transient"]
+                 for G in [1.5, 4.0] for s in range(2)]
+        jobs += [dict(kind="pgain", pol=p, seed=s, B=256, ctrl=dict(pgain=g)) for p in ["phys_selective", "phys_transient"] for g in [0.5, 2.0, 4.0] for s in range(2)]
     if which == "reset":
         jobs += [dict(kind="reset", pol="transient_reset", seed=s, switch=True, ctrl=dict(reset=r, reset_mot=m)) for r in [50.0, 100.0, 150.0, 200.0] for m in [True, False] for s in range(4)]
     if which in ("lag", "all"):

@@ -58,6 +58,30 @@ def policy(net, name, ctx, tl=TL, t0=0.0, **c):
         return dict(f=f, thA=thA, thP=thP, Q=Q, P=np.zeros((B, N)))
 
     none = np.zeros((B, N), bool)
+    if name.startswith("phys_"):
+        # Physically constrained control: the controller can only inject current into subcortical nuclei.
+        # open a hemisphere's thalamic gate = drive its striatum (striatum -| pallidum -| thalamus, disinhibition);
+        # close it = drive its pallidum. Theta enters only at the hippocampi; every cortical frequency / phase effect
+        # has to arise through the measured tracts and their delays.
+        sub = lambda n: (b.net == NETS.index(n))[None, :] * np.ones((B, 1), bool)
+        cued = b.hemi[None, :] == ctx[:, None]
+        stri, pal, hip = sub("Striatum"), sub("Pallidum"), sub("HippAmyg")
+        g = c.get("pgain", 1.0)
+
+        def KP(open_, close_):
+            P = np.zeros((B, N)); P[open_ & stri] = g; P[close_ & pal] = g
+            thA = np.zeros((B, N)); thA[hip] = c.get("pth", 1.0) * g
+            return dict(f=np.ones((B, N)), thA=thA, thP=np.zeros((B, N)), Q=np.zeros((B, N)), P=P)
+        al = np.ones((B, N), bool)
+        if name == "phys_sync":
+            return [(t0, KP(al, none))]
+        if name == "phys_isolation":
+            return [(t0, KP(none, al))]
+        if name == "phys_selective":
+            return [(t0, KP(cued, ~cued))]
+        if name == "phys_transient":
+            return [(t0, KP(cued, ~cued)), (t_d + c["lag"], KP(none, al)), (t_r - c["lag"], KP(al, none))]
+        raise ValueError(name)
     if name == "uncontrolled":
         return [(t0, K(none, none, base_theta=False))]
     if name == "persistent_sync":      # everything bound, all the time

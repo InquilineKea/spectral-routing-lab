@@ -89,17 +89,17 @@ def fixed_point(net, k, T=1500.0):
     """Equilibrium of the delay-free deterministic system (S=E at steady state), found by Newton from the time-averaged state.
     The equilibrium is generally Hopf-unstable (each region is a gamma limit-cycle oscillator); we linearise around it."""
     from scipy.optimize import fsolve
-    p, b = net.p, net.b; N = b.N; W = p["G"] * b.W
+    p, b = net.p, net.b; N = b.N; W, Wp = net.Weff()
     r = net.run(T, 1, [(0.0, k)], seed=0, noise=False, init=net.init, rec="full", windows=[(T - 400, T)])
     E0 = r["wE"][0][0]; osc = float(r["E"][-100:, 0].std(0).max())
 
     def F(z):
         E, I = z[:N], z[N:]
-        xE = p["wEE"] * E + net.wS * p["s0"] * np.tanh((E - net.Sref) / p["s0"]) - p["wEI"] * I + W @ E + p["P"] + k["P"]
-        xI = p["wIE"] * E - p["wII"] * I + p["Q"] + k["Q"] + p["cffi"] * (W @ E)
+        xE = net.wEE * E + net.wS * p["s0"] * np.tanh((E - net.Sref) / p["s0"]) - net.wEI * I + W @ E + net.Pv + k["P"]
+        xI = p["wIE"] * E - p["wII"] * I + p["Q"] + k["Q"] + p["cffi"] * (Wp @ E)
         return np.r_[-E + FE(xE, p), -I + FI(xI, p)]
     def slavedI(E):                      # I solving I = FI(c - wII I): monotone, bisection
-        c = p["wIE"] * E + p["Q"] + k["Q"] + p["cffi"] * (W @ E); lo = np.zeros(N); hi = np.ones(N)
+        c = p["wIE"] * E + p["Q"] + k["Q"] + p["cffi"] * (Wp @ E); lo = np.zeros(N); hi = np.ones(N)
         for _ in range(50):
             m = (lo + hi) / 2; up = m - FI(c - p["wII"] * m, p) < 0
             lo = np.where(up, m, lo); hi = np.where(up, hi, m)
@@ -118,16 +118,16 @@ def fixed_point(net, k, T=1500.0):
 def jacobian(net, k, fp):
     """Delay-free Jacobian of (E, I, S) around fp under knob setting k."""
     p, b = net.p, net.b; N = b.N; E, I, S, _ = fp
-    W = p["G"] * b.W
-    xE = p["wEE"] * E + net.wS * p["s0"] * np.tanh((S - net.Sref) / p["s0"]) - p["wEI"] * I + W @ E + p["P"] + k["P"]
-    xI = p["wIE"] * E - p["wII"] * I + p["Q"] + k["Q"] + p["cffi"] * (W @ E)
+    W, Wp = net.Weff()
+    xE = net.wEE * E + net.wS * p["s0"] * np.tanh((S - net.Sref) / p["s0"]) - net.wEI * I + W @ E + net.Pv + k["P"]
+    xI = p["wIE"] * E - p["wII"] * I + p["Q"] + k["Q"] + p["cffi"] * (Wp @ E)
     fe = FE(xE, p); gE = p["aE"] * fe * (1 - fe); fi = FI(xI, p); gI = p["aI"] * fi * (1 - fi)
     aE = k["f"] / p["tauE"]; aI = k["f"] / p["tauI"]; Id = np.eye(N)
     J = np.zeros((3 * N, 3 * N))
-    J[:N, :N] = aE[:, None] * (-Id + gE[:, None] * (p["wEE"] * Id + W))
-    J[:N, N:2 * N] = np.diag(-aE * gE * p["wEI"])
+    J[:N, :N] = aE[:, None] * (-Id + gE[:, None] * (np.diag(net.wEE) + W))
+    J[:N, N:2 * N] = np.diag(-aE * gE * net.wEI)
     J[:N, 2 * N:] = np.diag(aE * gE * net.wS / np.cosh((S - net.Sref) / p["s0"]) ** 2)
-    J[N:2 * N, :N] = aI[:, None] * gI[:, None] * (p["wIE"] * Id + p["cffi"] * W)
+    J[N:2 * N, :N] = aI[:, None] * gI[:, None] * (p["wIE"] * Id + p["cffi"] * Wp)
     J[N:2 * N, N:2 * N] = np.diag(aI * (-1 - gI * p["wII"]))
     J[2 * N:, :N] = Id / p["tauS"]; J[2 * N:, 2 * N:] = -Id / p["tauS"]
     Bin = np.zeros((3 * N, N)); Bin[:N] = np.diag(aE * gE)

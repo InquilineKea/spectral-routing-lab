@@ -1,5 +1,76 @@
 # Cognitive Control and Spectral Routing Laboratory — results
 
+# Version 2: individual human connectomes, subcortex, physically constrained control
+
+Version 1 (below, results in `results/v1/`) used one HCP group-average cortical connectome. Version 2 rebuilds the substrate on
+individual brains and restricts the controller to physical actions. **Most v2 results are negative; they are reported as such.**
+
+## What changed
+- **Individual connectomes:** MICA-MICs, 50 healthy adults (`data/mics/`): each subject's diffusion-MRI structural connectome,
+  measured tract lengths, resting fMRI time series (TR 0.6 s) and cortical microstructure profiles (MPC, qT1). Group model = mean over subjects, thresholded to 25% density.
+- **Subcortex:** 14 nuclei (thalamus, caudate, putamen, pallidum, accumbens, hippocampus, amygdala; left and right) -> 114 nodes.
+  Striatum->pallidum and pallidum->thalamus are inhibitory; one node per nucleus per hemisphere.
+- **Delays:** tract length / 6 m/s (median 10.5 ms, 5-95%: 4.1-18.6 ms) instead of straight-line distance.
+- **Regional physiology:** slow recurrence graded along the measured microstructural (MPC) gradient. PET receptor maps
+  (Hansen 2022; NMDA, GABA-A, 17 others; `data/receptors/`) are loaded and wired to regional excitation/inhibition (`hetE`, `hetI`), **but both are left at 0 in all runs here** - they were not fitted.
+- **Validation:** model activity -> Balloon-Windkessel hemodynamics -> TR 0.6 s -> 0.01-0.1 Hz -> FC and FCD against the real fMRI (`lab/fit.py`).
+- **Physically constrained control (`phys_*` policies, `lab/tasks.py`):** the controller may only inject current into subcortical nuclei.
+  Opening a hemisphere's gate = drive its striatum (disinhibits thalamus); closing = drive its pallidum; theta enters only at the hippocampi.
+  No region's frequency, phase or inhibition is set directly; any such effect must arise through measured tracts and delays.
+
+## Fit to real fMRI (group model, 8 runs x 6 simulated 5-min sessions per coupling)
+| | empirical | model G=1.5 | G=3 | G=4 | G=5 |
+|---|---|---|---|---|---|
+| BOLD FC vs empirical FC (r, averaged FC) | split-half 0.95 | 0.19 | 0.26 | 0.26 | 0.05 |
+| gamma-envelope FC vs empirical FC (r) | | 0.26 | 0.21 | 0.21 | 0.22 |
+| mean FC | 0.50 | 0.02 | 0.03 | 0.05 | 0.01 |
+| FCD standard deviation | 0.112 | 0.014 | 0.016 | 0.048 | 0.052 |
+
+- **The model does not beat its own input:** the structural connectome alone correlates r = 0.32 with empirical FC; the best simulated FC reaches 0.26.
+- FC magnitude is ~10x too low and dynamic FC is far too stationary (FCD KS distance ~1.0 everywhere).
+- **No subject specificity** (8 subjects, G=3): a subject's model fits their own fMRI at r = 0.112 vs 0.107 for other subjects' fMRI.
+  The thresholded individual connectomes themselves are not subject-specific against FC either (0.246 own vs 0.245 other).
+- Attempts that did not fix it (removed from the code): lower recurrent excitation with a sub-threshold working point (r <= 0.03 in BOLD),
+  and slow long-range coupling (pushes FC mean to 0.4-0.9 but cortical r <= 0.06, or saturates).
+- Consequence: tasks below run at G = 3 with the v1 local parameters. **This is not a model validated against human resting dynamics.**
+
+## Tasks on the v2 model (G = 3, 4 seeds, mean +- sd across seeds)
+| policy | WM motor readout (r) | WM memory readout (r) | distractor leak in memory | uncued-item leak in motor | trial-2 memory after switch |
+|---|---|---|---|---|---|
+| uncontrolled | 0.31 +- 0.06 | 0.43 | 0.49 | 0.23 | 0.48 |
+| persistent sync | 0.32 +- 0.12 | 0.41 | 0.25 | 0.43 | 0.01 |
+| persistent isolation | 0.10 +- 0.17 | 0.40 | 0.48 | 0.09 | 0.52 |
+| persistent selective | 0.45 +- 0.10 | 0.63 | 0.40 | -0.01 | 0.20 |
+| transient selective | 0.37 +- 0.06 | 0.54 | 0.18 | 0.00 | 0.12 |
+| phys sync (subcortical current only) | 0.33 +- 0.14 | 0.46 | 0.51 | 0.26 | 0.43 |
+| phys isolation | 0.29 +- 0.08 | 0.44 | 0.56 | 0.27 | 0.51 |
+| phys selective | 0.23 +- 0.06 | 0.48 | 0.56 | 0.28 | 0.44 |
+| phys transient | 0.37 +- 0.04 | 0.49 | 0.46 | 0.27 | 0.48 |
+
+- **Abstract knobs:** same ordering as v1 but weaker. Persistent selective is best on plain working memory; transient selective has the lowest
+  distractor leak; whole-brain synchrony lets the uncued item through; isolation blocks motor transfer. Both selective policies still fail trial 2 after a switch.
+- **Physically constrained control does not route.** All four `phys_*` policies are within seed noise of the uncontrolled network on every measure,
+  at control gain 0.5-4 (2 seeds each). Each thalamus supplies only ~2% of cortical input and is one node per hemisphere, so it cannot address a module (that explanation is an inference, not tested).
+- **The v1 robustness claim does not carry over** (2 seeds per cell): at G = 1.5 and G = 4 every abstract policy drops to motor r <= 0.17, at or below uncontrolled (0.26, 0.39).
+- Not rerun on v2: knob ablations, the 25-cell regime sweep, the reset policy.
+
+## Analyses rerun on 114 nodes (`results/analysis.json`)
+- Controllability: thalamus and pallidum are the cheapest controllers in the linear model (log10 energy 4.7 and 5.1 vs 6.0 and 6.6 for size-matched random sets);
+  cortical networks need 7.7-8.7. This linear prediction is *not* borne out by the nonlinear task result above.
+- Harmonics: first 10 structural harmonics carry 16% of empirical FC energy; thalamus has almost no weight in them (0.03).
+- Non-normality is still strong (Henrici 0.79) and still barely changed by routing; the working point is oscillatory (208-224 unstable linear modes), so the linearisation is descriptive only.
+- PAC stays weak in absolute terms (modulation index <= 0.04) and rises under abstract routing, as in v1.
+
+## Limits
+- Hand-designed schedules; nothing learned. Seeds differ by ~0.1 in r, so differences below that are not established.
+- One node per subcortical nucleus; no thalamic nuclei, no subthalamic nucleus, no direct/indirect pathway split, no subcortical receptor data.
+- Receptor heterogeneity is implemented but unused; conduction velocity fixed at 6 m/s.
+- Figures in `figs/` are still the v1 figures.
+
+---
+
+# Version 1 (HCP group-average cortical connectome)
+
 ## What was built
 - **Substrate (real human brain):** HCP group-average structural connectome, Schaefer-100 parcels (ENIGMA Toolbox), parcel-centroid distances for conduction delays (6 m/s), the 7 Yeo networks as modules, and the HCP resting FC for validation and for the sensory-association gradient.
 - **Model:** one delayed Wilson-Cowan E-I neural mass per parcel (about 41 Hz gamma), plus a slow recurrent variable graded along the empirical gradient (stronger in association cortex).
