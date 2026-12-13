@@ -1,0 +1,12 @@
+uncontrolled {'pgain': 2.0}  motor_wm=0.38 memory_wm=0.36 visual_wm=0.65 motor_dist=0.21 memory_leak_distr=0.42 motor_leak_uncued=0.30 motor_gen_ctx=0.15 fc_within=0.34 fc_between=0.29 meanE=0.18
+uncontrolled {'pgain': 2.0}  motor_wm=0.08 memory_wm=0.48 visual_wm=0.63 motor_dist=0.19 memory_leak_distr=0.44 motor_leak_uncued=0.12 motor_gen_ctx=0.03 fc_within=0.39 fc_between=0.35 meanE=0.18
+uncontrolled {'pgain': 2.0}  motor_wm=0.18 memory_wm=0.35 visual_wm=0.69 motor_dist=0.24 memory_leak_distr=0.39 motor_leak_uncued=0.11 motor_gen_ctx=-0.15 fc_within=0.39 fc_between=0.34 meanE=0.18
+uncontrolled {'pgain': 2.0}  motor_wm=-0.01 memory_wm=0.09 visual_wm=0.50 motor_dist=0.16 memory_leak_distr=0.44 motor_leak_uncued=0.30 motor_gen_ctx=0.05 fc_within=0.37 fc_between=0.32 meanE=0.19
+phys_selective {'pgain': 2.0}  motor_wm=0.39 memory_wm=0.56 visual_wm=0.69 motor_dist=0.23 memory_leak_distr=0.09 motor_leak_uncued=0.33 motor_gen_ctx=0.04 fc_within=0.39 fc_between=0.32 meanE=0.22
+phys_selective {'pgain': 2.0}  motor_wm=0.34 memory_wm=0.31 visual_wm=0.68 motor_dist=0.24 memory_leak_distr=0.29 motor_leak_uncued=0.27 motor_gen_ctx=0.10 fc_within=0.47 fc_between=0.41 meanE=0.23
+phys_selective {'pgain': 2.0}  motor_wm=0.37 memory_wm=0.40 visual_wm=0.65 motor_dist=0.44 memory_leak_distr=0.34 motor_leak_uncued=0.03 motor_gen_ctx=0.02 fc_within=0.46 fc_between=0.39 meanE=0.23
+phys_selective {'pgain': 2.0}  motor_wm=-0.07 memory_wm=0.30 visual_wm=0.57 motor_dist=0.22 memory_leak_distr=0.06 motor_leak_uncued=0.40 motor_gen_ctx=0.13 fc_within=0.42 fc_between=0.35 meanE=0.23
+phys_transient {'pgain': 2.0}  motor_wm=0.30 memory_wm=0.54 visual_wm=0.61 motor_dist=0.23 memory_leak_distr=0.12 motor_leak_uncued=0.32 motor_gen_ctx=0.02 fc_within=0.40 fc_between=0.34 meanE=0.24
+phys_transient {'pgain': 2.0}  motor_wm=0.25 memory_wm=0.35 visual_wm=0.68 motor_dist=0.31 memory_leak_distr=0.41 motor_leak_uncued=0.22 motor_gen_ctx=0.03 fc_within=0.48 fc_between=0.43 meanE=0.25
+phys_transient {'pgain': 2.0}  motor_wm=0.31 memory_wm=0.38 visual_wm=0.65 motor_dist=0.39 memory_leak_distr=0.34 motor_leak_uncued=0.17 motor_gen_ctx=0.13 fc_within=0.46 fc_between=0.41 meanE=0.24
+phys_transient {'pgain': 2.0}  motor_wm=-0.05 memory_wm=0.30 visual_wm=0.54 motor_dist=0.42 memory_leak_distr=0.06 motor_leak_uncued=0.36 motor_gen_ctx=0.10 fc_within=0.42 fc_between=0.36 meanE=0.24
