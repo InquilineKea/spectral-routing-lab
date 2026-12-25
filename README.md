@@ -30,6 +30,9 @@ See `REPORT.md` for results — including negative ones. The model is a research
 python -m lab.experiments thal     # task battery with thalamic-nuclei control
 python -m lab.fit crit             # rest fit scan near the gamma onset
 python -m lab.analysis             # structural/dynamical analyses
+python -m lab.perturb selftest     # perturbation protocol: zero current == paired sham
+python -m lab.perturb run site_epoch   # also: phase, energy, switch (hours on 8 cores)
+python -m lab.atlas_metrics && python -m lab.atlas && python -m lab.atlas_figs   # causal perturbation atlas (results/atlas, figs/atlas_*.png)
 ```
 
 ## Data sources

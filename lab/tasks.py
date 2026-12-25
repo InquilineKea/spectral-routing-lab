@@ -127,7 +127,7 @@ def policy(net, name, ctx, tl=TL, t0=0.0, **c):
     raise ValueError(name)
 
 
-def run_trials(net, tr, pol, drive, tl=TL, seed=0, rec="none", extra_windows=(), **c):
+def run_trials(net, tr, pol, drive, tl=TL, seed=0, rec="none", extra_windows=(), extra_stims=(), tile=1, **c):
     """tr: trial dict, or list of consecutive trial dicts simulated without reset (context switching)."""
     trs = tr if isinstance(tr, list) else [tr]
     B = len(trs[0]["ctx"]); Ttr = tl["pre"] + tl["sample"] + tl["delay"] + tl["resp"]
@@ -141,8 +141,8 @@ def run_trials(net, tr, pol, drive, tl=TL, seed=0, rec="none", extra_windows=(),
             d0 = td + tl["dist_on"]
             stims.append((d0, d0 + tl["dist_dur"], (t["d"] * t["dist"][:, None]) @ drive))
         wins.append((td + tl["delay"], td + tl["delay"] + tl["resp"]))
-    r = net.run(Ttr * len(trs), B, segs, stims, seed=seed, rec=rec, windows=wins + list(extra_windows),
-                init=getattr(net, "init", None))
+    r = net.run(Ttr * len(trs), B, segs, stims + list(extra_stims), seed=seed, rec=rec, windows=wins + list(extra_windows),
+                init=getattr(net, "init", None), tile=tile)
     r["n_resp"] = len(wins)
     return r
 

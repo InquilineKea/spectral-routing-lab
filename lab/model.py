@@ -69,7 +69,7 @@ class Net:
             k[a] = np.asarray(v, float) * np.ones(N)
         return k
 
-    def run(self, T, B=1, segments=None, stims=(), seed=0, rec_dt=2.0, rec="full", windows=(), init=None, noise=True):
+    def run(self, T, B=1, segments=None, stims=(), seed=0, rec_dt=2.0, rec="full", windows=(), init=None, noise=True, tile=1):
         """segments: list of (t_start_ms, knobs dict), sorted. stims: list of (t0, t1, array (B,N) or (N,)) added to E input.
         rec='full' -> E trace (nt,B,N) at rec_dt; windows: list of (t0,t1) -> window means of E and S."""
         p, N = self.p, self.b.N
@@ -101,7 +101,7 @@ class Net:
                 net = net + buf[(t - d) % self.maxd] @ Wk
             net = net * p["G"]
             inh = (buf[(t - self.dinh) % self.maxd] @ self.Winh) * (p["G"] * p["gBG"]) if self.Winh is not None else 0.0
-            xi += -a_n * xi + s_n * rng.standard_normal((B, N))
+            xi += -a_n * xi + s_n * (rng.standard_normal((B, N)) if tile == 1 else np.tile(rng.standard_normal((B // tile, N)), (tile, 1)))   # tile>1: identical noise in each block of B/tile trials (paired shams)
             xE = self.wEE * E + self.wS * p["s0"] * np.tanh((S - self.Sref) / p["s0"]) - self.wEI * I + net - inh + self.Pv + k["P"] + xi
             if k["thA"].any():
                 xE = xE + k["thA"] * np.cos(w_th * t * dt + k["thP"])

@@ -1,3 +1,78 @@
+# v4: causal perturbation atlas (thalamic nuclei and basal ganglia)
+
+Code: `lab/perturb.py` (protocol and sweeps), `lab/atlas_metrics.py` (analytic predictors), `lab/atlas.py` (matrices and comparison), `lab/atlas_figs.py`. Outputs: `results/atlas/`. Model: 128 nodes, task regime G=3, P=1.3.
+
+## Protocol
+- **Sites:** each of the 28 subcortical nodes on its own (16 thalamic nuclei, caudate, putamen, accumbens, pallidum, hippocampus, amygdala, both hemispheres).
+- **Stimulus:** extra current into the site's excitatory population, ±2 for 200 ms, in one of six task epochs (pre, sample, early delay, distractor, late delay, response).
+- **Backgrounds:** `uncontrolled` (3 seeds), `thal_transient` at gain 3 and `phys_selective` (basal-ganglia mediated) at gain 2 (6 seeds each). 128 test trials per condition and seed.
+- **Paired sham:** every run holds a zero-current block next to the perturbed blocks with identical trials, initial state and noise realisation (`Net.run(tile=...)`). Zero current reproduces the sham to 0.0 exactly (`python -m lab.perturb selftest`).
+- **Diffuse sham:** the same total energy (amplitude² × duration) spread over all 28 sites.
+- **Phase control:** for theta-locked pulses the comparison is between phases; pulses and energy are identical.
+- **Frozen readouts:** fitted once per background and seed on 384 separate unperturbed trials.
+- **Sweeps:** site × epoch × polarity (348 conditions); energy (amplitudes ±0.5, ±1, ±2, ±4 at sample and late delay, `thal_transient`, 3 seeds); theta phase (4 pulses of 25 ms at amplitude 4 during the delay, 8 phases, two controlled backgrounds, 3 seeds); context switch (two consecutive trials, stimulation before or during the second sample, `thal_transient`, 3 seeds).
+- **Reproduce:** `python -m lab.perturb run site_epoch|phase|energy|switch`, then `python -m lab.atlas_metrics`, `python -m lab.atlas`, `python -m lab.atlas_figs`. Each stage's condition list, seeds, parameters and a hash of the results are stored in `results/atlas/<stage>.json`.
+
+## Result 1: no site-specific change in task performance was detected
+Nucleus-by-task matrices (change versus paired sham, mean over the four in-trial epochs): `results/atlas/matrix_<background>_amp±2.csv`, full site × epoch × polarity × task tensors in `tensor_<background>.npz`, figure `figs/atlas_matrices.png`.
+
+| Background | Seeds | Cells p<.05 in full tensor (of 3360; 5% expected by chance) | Cells after FDR | Largest matrix cell | Smallest detectable change per cell |
+|---|---|---|---|---|---|
+| uncontrolled | 3 | 4.8% | 0 | 0.09 | about 0.10 |
+| thal_transient | 6 | 6.0% | 0 | 0.08 | about 0.03 |
+| phys_selective | 6 | 3.6% | 0 | 0.05 | about 0.03 |
+
+- No cell differs from the energy-matched diffuse sham after FDR either.
+- Effects pooled over all sites are also not significant (smallest p = 0.016 among 120 epoch × polarity × task tests per background).
+- Split-seed reliability of the per-site working-memory change is near zero (-0.05 to 0.27), so the matrices are noise at this sample size, not a map of nucleus function.
+- Same for the context-switch sweep (0 of 672 cells after FDR) and the energy sweep: the change in motor working memory is flat from amplitude 0.5 to 4 (-0.02 to -0.03 for sample-epoch stimulation, p = 0.06 to 0.28).
+
+## Result 2: single trials are scrambled regardless of site or dose
+The decoded motor value on individual trials does change: rms 0.14 to 0.18 (targets span ±1) when stimulation ends 800 ms or more before the response. This is almost independent of amplitude (0.143 at 0.5, 0.163 at 4) and occurs even for striatal sites whose mean effect on cortex is zero. Stimulation in the late delay gives a smaller, site- and dose-dependent change (0.01 striatum, 0.03 thalamus, 0.07 hippocampus/amygdala). The network is sensitive to initial conditions: any perturbation that touches it makes trajectories diverge from the sham within about a second, which changes individual trials but not average accuracy. See `figs/atlas_timing.png`, `figs/atlas_phase_energy.png`.
+
+## Result 3: theta phase
+Pulse phase has no detectable effect on working memory (pooled permutation test over sites: p = 0.93 and 0.69 for motor, 0.85 and 0.27 for memory readout). The decoded-value shift shows weak phase dependence (p = 0.04 and 0.01 for the motor readout), first-harmonic amplitude about 0.01.
+
+## Result 4: the basal-ganglia chain does not reach cortex
+Mean absolute rate change per node while stimulating at +2:
+
+| Stimulated group (uncontrolled) | Striatum | Pallidum | Thalamus | Cortex |
+|---|---|---|---|---|
+| striatum | – | 0.024 | 0.0002 | 0.0000 |
+| pallidum | 0.0000 | – | 0.0020 | 0.0000 |
+| thalamic nucleus | 0.0009 | 0.0027 | 0.0002 | 0.0010 |
+| hippocampus / amygdala | 0.0040 | 0.0106 | 0.0013 | 0.0022 |
+
+Striatal current changes pallidum but about 1% of that reaches thalamus and nothing measurable reaches cortex. Under `phys_selective` the striatum-to-pallidum step itself drops to 0.002. This is the likely reason basal-ganglia control was weak in v3.
+
+## Result 5: comparison with analytic control metrics
+Observed per-site quantities are compared with predictors by Spearman correlation across the 28 sites (and within the 16 thalamic nuclei); permutation p-values; full table in `results/atlas/atlas.json` and `results/atlas/summary.txt`, figure `figs/atlas_analytic.png`. Only the physiological quantities are reliable enough to predict (split-seed reliability 0.83 to 1.0); working-memory changes are not.
+
+Correlation with the size of the cortical response during stimulation (all 28 sites / thalamic nuclei only):
+
+| Predictor | uncontrolled | thal_transient | phys_selective |
+|---|---|---|---|
+| Average controllability (undirected connectome) | -0.14 / 0.94 | -0.36 / -0.47 | -0.17 / 0.90 |
+| Modal controllability | 0.13 / -0.94 | 0.35 / 0.47 | 0.16 / -0.90 |
+| Output controllability to motor network | -0.10 / 0.62 | -0.41 / -0.56 | -0.13 / 0.55 |
+| Low connectome-harmonic weight | -0.11 / 0.37 | -0.35 / -0.70 | -0.16 / 0.29 |
+| Harmonic reach to motor network | -0.22 / 0.42 | -0.57 / -0.69 | -0.28 / 0.33 |
+| Non-normal excess transient gain | 0.06 / -0.96 | 0.40 / 0.78 | 0.19 / -0.92 |
+| Directed signed weight onto cortex (model wiring) | 0.93 / 0.96 | 0.58 / -0.26 | 0.94 / 0.95 |
+| Linearised model, 25 ms impulse response | 0.97 / 0.94 | 0.93 / 0.89 | 0.96 / 0.90 |
+
+- **Controllability and harmonics** computed on the undirected connectome do not rank sites across the whole subcortex (|rho| ≤ 0.57, often the wrong sign), because the model's basal-ganglia projections are directed and inhibitory while these metrics treat caudate and putamen as the best-connected controllers. Within thalamic nuclei average controllability works (0.94, 0.90) but equals plain connection strength (0.96, 0.95) and adds nothing to it.
+- **Under thalamic control** connection strength fails even within the thalamus (-0.26): nuclei the controller is already driving or suppressing respond differently. Only the linearisation around the controlled state captures this (0.89).
+- **Non-normal excess gain** is nearly constant across sites (1.5 to 1.9, one accumbens node 0.85) and tracks local input gain, not network amplification; it does not predict responses beyond that.
+- **Spatial pattern** of the cortical response per site: direct signed wiring r = 0.97 / 0.64 / 0.95, linearised model 0.76 / 0.46 / 0.72, low-pass connectome harmonics 0.48 / 0.32 / 0.50 (uncontrolled / thal_transient / phys_selective).
+- **Task performance:** no metric predicts the signed change in working memory consistently; the few nominally significant correlations change sign between backgrounds and the observed quantity has no split-seed reliability.
+
+## Limits
+- 128 test trials per condition; per-cell changes below about 0.03 (6 seeds) or 0.10 (3 seeds) cannot be seen. `uncontrolled`, energy, phase and switch sweeps have 3 seeds.
+- The equilibrium used for linearisation is Hopf-unstable (230 to 250 unstable eigenvalues), so linear predictions are limited to about one gamma cycle; the 25 ms horizon was fixed in advance, not tuned.
+- Stimulation is current into the excitatory population only; amplitudes 0.5 to 4, 200 ms or 4 × 25 ms.
+- Run at the task regime only, not at the fMRI-fitted regime. Thalamic split and basal-ganglia loop carry the approximations listed in v3.
+
 # v3: thalamic nuclei and near-critical rest fit
 
 Results below are from single runs of the listed seed counts; nothing here was tuned beyond what is stated.

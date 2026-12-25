@@ -1,0 +1,1479 @@
+{
+"stage": "phase",
+"bgs": [
+"thal_transient",
+"phys_selective"
+],
+"seeds": [
+0,
+1,
+2
+],
+"keys": [
+"motor_shift",
+"motor_bias",
+"motor_wm",
+"motor_dist",
+"motor_leak_uncued",
+"motor_leak_distr",
+"motor_gen_ctx",
+"memory_shift",
+"memory_bias",
+"memory_wm",
+"memory_dist",
+"memory_leak_uncued",
+"memory_leak_distr",
+"memory_gen_ctx"
+],
+"conds": [
+{
+"site": "Lcaud",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lcaud",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lput",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lpal",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lhippo",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lamyg",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Laccumb",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rcaud",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rput",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rpal",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rhippo",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Ramyg",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Raccumb",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPF",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_mPM",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_S",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_rT",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_PP",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_O",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_cT",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Lthal_lPF",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPF",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_mPM",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_S",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_rT",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_PP",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_O",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_cT",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "Rthal_lPF",
+"phase": 0.875,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.0,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.125,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.25,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.375,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.5,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.625,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.75,
+"amp": 4.0
+},
+{
+"site": "diffuse",
+"phase": 0.875,
+"amp": 4.0
+}
+],
+"energy": [
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0,
+1600.0
+],
+"n_test": 128,
+"n_train": 384,
+"epochs": {
+"pre": [
+200.0,
+400.0
+],
+"sample": [
+400.0,
+600.0
+],
+"early_delay": [
+600.0,
+800.0
+],
+"distractor": [
+900.0,
+1100.0
+],
+"late_delay": [
+1200.0,
+1400.0
+],
+"response": [
+1400.0,
+1600.0
+]
+},
+"pulse": {
+"t0": 700.0,
+"n": 4,
+"dur": 25.0
+},
+"base": {
+"P": 1.3,
+"wS0": 1.0,
+"wS1": 4.5,
+"sigma": 0.06,
+"tauE": 4.5,
+"tauI": 4.5,
+"dt": 0.5,
+"G": 3.0,
+"cffi": 0.7
+},
+"bg_ctrl": {
+"uncontrolled": {},
+"thal_transient": {
+"pgain": 3.0
+},
+"phys_selective": {
+"pgain": 2.0
+},
+"transient_selective": {}
+},
+"sha": "68ad287a3c5919409289191c2c93e84af53f015e8d5193353b0ef5c9774a04b6"
+}
