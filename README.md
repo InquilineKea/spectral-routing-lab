@@ -36,14 +36,22 @@ about the human brain.
 ## Data provenance, which is incomplete
 
 `data/` holds about 83 MB of connectome and receptor data committed directly to
-the repository. There is **no download script, no checksum file and no licence
-statement**, and the sources are named in prose only ("MICA-MICs, micapipe v1.1,
-OSF") without an OSF identifier or a version. Nothing here lets a reader, or a
-later session, confirm that `data/mics_cache.npz` is what this README says it is.
+the repository. There is **no download script and no checksum file**, so nothing
+here proves that a file is unmodified since download.
 
-Until that is fixed, treat every number in `REPORT.md` as conditional on an
-unverified substrate. The fix is a `data/fetch.py` that downloads from the named
-sources plus a `data/SHA256SUMS`, which this repository does not yet have.
+`data/bna/` now has [`SOURCES.md`](data/bna/SOURCES.md), which credits the
+Brainnetome Center and Fan et al. 2016 for the three atlas files, identifies the
+Schaefer parcellation and the one derived file beside them, and records that the
+atlas files keep the Brainnetome Center's own terms: free for non-commercial use
+by researchers and similar institutions, subject to proper attribution and an
+agreement to share alike. Whatever licence this repository's code carries, it
+does not cover those files.
+
+The rest of `data/`, about 70 MB and chiefly MICA-MICs, still has no sources file
+and is named in prose only ("MICA-MICs, micapipe v1.1, OSF") without an OSF
+identifier or a version, so nothing lets a reader, or a later session, confirm
+that `data/mics_cache.npz` is what this README says it is. Until that is fixed,
+treat every number in `REPORT.md` as conditional on an unverified substrate.
 
 There are also no tests in this repository, and `requirements.txt` pins no
 versions, so the numerics that produced `results/` cannot be reproduced exactly.
