@@ -41,11 +41,13 @@ these three files.
 
 | File | Size | What it is |
 |---|---|---|
-| `Schaefer100_MNI_1mm.nii.gz` | 234 KB | the Schaefer 100-parcel cortical parcellation, 182 x 218 x 182 at 1 mm. Not Brainnetome. Cite Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo X-N, Holmes AJ, Eickhoff SB, Yeo BTT (2018), "Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI", *Cerebral Cortex* 28(9):3095-3114, https://doi.org/10.1093/cercor/bhx179 . Its distribution terms are **not recorded here and were not checked**; find them at the source before redistributing it. |
+| `Schaefer100_MNI_1mm.nii.gz` | 234 KB | the Schaefer 100-parcel cortical parcellation, 7-network variant, 182 x 218 x 182 at 1 mm with labels 0 to 100. Not Brainnetome: it is distributed by the Computational Brain Imaging Group (ThomasYeoLab) at https://github.com/ThomasYeoLab/CBIG , **under the MIT licence**, which that repository states for its contents with no stated exception for the parcellation files. Checked there on 2026-12-26. The file has the dimensions of CBIG's 1 mm FSL-MNI152 volume and has been renamed, so it is a copy as downloaded under a shorter name. Cite Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo X-N, Holmes AJ, Eickhoff SB, Yeo BTT (2018), "Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI", *Cerebral Cortex* 28(9):3095-3114, https://doi.org/10.1093/cercor/bhx179 . |
 | `thal_profiles.npz` | 7.7 KB | derived in this repository by `lab.thalamus.profiles()` from the three files above. Delete it and it is recomputed. It is a summary of Brainnetome data, so treat it as carrying the same terms. |
 
 ## What is still missing
 
-`data/` outside this directory holds about 70 MB more, chiefly MICA-MICs, and
-that has no sources file of its own yet. There are no checksums for anything in
-`data/`, so nothing here proves a file is unmodified since download.
+`data/` outside this directory is covered by [`../SOURCES.md`](../SOURCES.md),
+which credits MICA-MICs and records that the PET receptor maps and the HCP group
+connectome tables are still uncredited with their terms unchecked. There are no
+checksums for anything in `data/`, so nothing here proves a file is unmodified
+since download.

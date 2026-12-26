@@ -47,11 +47,14 @@ by researchers and similar institutions, subject to proper attribution and an
 agreement to share alike. Whatever licence this repository's code carries, it
 does not cover those files.
 
-The rest of `data/`, about 70 MB and chiefly MICA-MICs, still has no sources file
-and is named in prose only ("MICA-MICs, micapipe v1.1, OSF") without an OSF
-identifier or a version, so nothing lets a reader, or a later session, confirm
-that `data/mics_cache.npz` is what this README says it is. Until that is fixed,
-treat every number in `REPORT.md` as conditional on an unverified substrate.
+The rest of `data/` is covered by [`SOURCES.md`](data/SOURCES.md), which credits
+MICA-MICs for the 50-subject derivatives and records its licence as CC0 per the
+CONP portal entry, names which files this repository derives rather than
+downloads, and states plainly that two sources are **still uncredited with their
+terms unchecked**: the PET receptor maps in `data/receptors/` and the HCP group
+connectome tables. There are still no checksums anywhere in `data/`, so nothing
+proves a file is unmodified since download, and until that is fixed treat every
+number in `REPORT.md` as conditional on an unverified substrate.
 
 There are also no tests in this repository, and `requirements.txt` pins no
 versions, so the numerics that produced `results/` cannot be reproduced exactly.
