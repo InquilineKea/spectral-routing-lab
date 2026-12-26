@@ -2,6 +2,12 @@
 
 A research simulation lab for cognitive control and spectral routing in the human brain, built on real human connectome data.
 
+**Preliminary, AI-assisted work; not peer reviewed.** The model, the analyses and
+this README were written by the Devin coding agent over 2026-12-13 to 2026-12-25;
+apart from this disclosure, every commit in the history is the agent's. The human contribution was the
+specification. There are no tests in this repository and no result has been
+independently checked.
+
 ## What it does
 
 - **Substrate**: 50 individual human connectomes from the MICA-MICs dataset (diffusion MRI tractography, measured tract lengths, resting fMRI, microstructural profile covariance), 100 Schaefer cortical parcels + subcortex (thalamus, striatum, pallidum, hippocampus, amygdala, accumbens), with the thalamus further split into 8 nuclei per hemisphere using Brainnetome atlas tractography maps. PET receptor densities (Hansen et al. 2022) and cortical hierarchy maps available per region.
@@ -10,7 +16,39 @@ A research simulation lab for cognitive control and spectral routing in the huma
 - **Tasks**: working memory, context switching, distractor rejection, generalization across contexts, with linear readouts.
 - **Analyses**: connectome harmonics, controllability, non-normality, Koopman/DMD modes, phase-amplitude coupling, dynamic functional connectivity, and validation against empirical resting fMRI through a Balloon–Windkessel hemodynamic model (static FC, dynamic FC/FCD, subject specificity).
 
-See `REPORT.md` for results — including negative ones. The model is a research testbed, not a validated model of human brain dynamics.
+## What the headline result is
+
+**The main result of the current version is null.** The causal perturbation atlas
+stimulated each of 28 subcortical sites in each of six task epochs and found no
+site-specific change in task performance: 0 of 3,360 cells survive FDR in any of
+the three backgrounds, no cell differs from the energy-matched diffuse sham, and
+split-seed reliability of the per-site working-memory change is -0.05 to 0.27, so
+the matrices are noise at this sample size rather than a map of nucleus function.
+`REPORT.md` section "Limits" says what sample size would be needed.
+
+A null result is a claim about the substrate it was measured on, so read the next
+section before relying on it. What the atlas is null on is a 128-node delayed
+Wilson-Cowan network at the task regime (G=3, P=1.3), with 128 test trials per
+condition and 3 to 6 seeds, driven through a simplified basal-ganglia loop, on
+connectome data whose provenance this repository does not record. It is not a null
+about the human brain.
+
+## Data provenance, which is incomplete
+
+`data/` holds about 83 MB of connectome and receptor data committed directly to
+the repository. There is **no download script, no checksum file and no licence
+statement**, and the sources are named in prose only ("MICA-MICs, micapipe v1.1,
+OSF") without an OSF identifier or a version. Nothing here lets a reader, or a
+later session, confirm that `data/mics_cache.npz` is what this README says it is.
+
+Until that is fixed, treat every number in `REPORT.md` as conditional on an
+unverified substrate. The fix is a `data/fetch.py` that downloads from the named
+sources plus a `data/SHA256SUMS`, which this repository does not yet have.
+
+There are also no tests in this repository, and `requirements.txt` pins no
+versions, so the numerics that produced `results/` cannot be reproduced exactly.
+
+See `REPORT.md` for the full results, negative ones included. The model is a research testbed, not a validated model of human brain dynamics.
 
 ## Layout
 
